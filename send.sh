@@ -15,30 +15,30 @@ TIMESTAMP=$(date -Iseconds)
 SENDER="alice"
 RECIPIENT="bob"
 
-# ❌ File not found case
+# File not found case
 if [ ! -f "$FILE" ]; then
     echo "Error: File not found!"
     echo "$TIMESTAMP | $SENDER | $RECIPIENT | $FILE_NAME | sha256:NA | FAILED (file not found)" >> transfer.log
     exit 1
 fi
 
-# ✅ Generate checksum
+# Generate checksum
 echo "Generating checksum..."
 CHECKSUM=$(sha256sum "$FILE" | awk '{print $1}')
 echo "Checksum: $CHECKSUM"
 
-# 🔐 Encrypt file
+# Encrypt file
 echo "Encrypting file..."
 age -r "$PUBKEY" -o "$OUTPUT" "$FILE"
 
-# ❌ Encryption failure
+# Encryption failure
 if [ $? -ne 0 ]; then
     echo "Encryption FAILED!"
     echo "$TIMESTAMP | $SENDER | $RECIPIENT | $FILE_NAME | sha256:$CHECKSUM | FAILED (encryption error)" >> transfer.log
     exit 1
 fi
 
-# ✅ Success
+# Success
 STATUS="SUCCESS"
 echo "$TIMESTAMP | $SENDER | $RECIPIENT | $FILE_NAME | sha256:$CHECKSUM | $STATUS" >> transfer.log
 
