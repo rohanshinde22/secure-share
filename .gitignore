@@ -1,1 +1,24 @@
+# Private keys (Important)
+key.txt
+bob/key.txt
+*.key
+
+# age private key files
+*.agekey
+
+# Encrypted files
+*.age
+
+# Logs
+transfer.log 
+
+# Dummy data
+test.txt
+*.zip
+*.pdf
+
+# Temporary / output files
+output.txt
+decrypted.txt 
+
 
